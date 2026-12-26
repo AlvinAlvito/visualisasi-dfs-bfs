@@ -170,6 +170,11 @@ async function hubungkan(percobaan = 1) {
     } catch (e) {
         dbStatus = { ok: false, pesan: e.code || e.message };
         console.error(`MySQL gagal (${dbStatus.pesan}). Mencoba lagi dalam 5 detik...`);
+        if (percobaan === 1 && e.code === "ER_ACCESS_DENIED_ERROR")
+            console.error("  -> Password MySQL ditolak. Buat file .env (salin dari .env.example), isi DB_PASSWORD\n" +
+                "     sesuai password MySQL Anda, simpan, lalu jalankan ulang program.");
+        if (percobaan === 1 && e.code === "ECONNREFUSED")
+            console.error("  -> MySQL belum menyala. Buka Laragon/XAMPP lalu Start MySQL.");
         if (percobaan < 60) setTimeout(() => hubungkan(percobaan + 1), 5000);
     }
 }
