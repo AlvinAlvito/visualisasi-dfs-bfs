@@ -295,6 +295,15 @@ table.data {
     text { fill: var(--dim); font-size: 10px; font-family: inherit; }
 }
 
+/* ------------------------------------------------------------- tab Grafik BAB IV */
+.tab-body.grafik {
+    .fig-card {
+        border: 1px solid var(--line-2); border-radius: 12px; padding: 10px 12px 4px; margin: 0 0 16px; background: var(--glass-2);
+        header { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; margin-bottom: 8px; }
+    }
+    .paper { background: #fff; border-radius: 8px; padding: 6px; svg { display: block; width: 100%; height: auto; } }
+}
+
 /* ------------------------------------------------------------- layar kecil */
 @media (max-width: 1100px) {
     .legend { display: none; }

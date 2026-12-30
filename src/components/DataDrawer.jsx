@@ -11,6 +11,7 @@ import { api } from "../services/api";
 import { ALGO } from "../config";
 import { bfs, dfs, benchmark, dijkstra, withPathMetrics, stats } from "../lib/search";
 import { fmt, fmtBytes, fmtMs, fmtTanggal, perangkat } from "../lib/format";
+import GrafikBab4 from "./GrafikBab4";
 
 const FN = { bfs, dfs };
 const Chip = ({ a }) => <span className="algo-chip" style={{ "--c": ALGO[a]?.hex }}>{ALGO[a]?.nama ?? a}</span>;
@@ -322,18 +323,20 @@ function Offline({ health }) {
     return (
         <div className="tab-body offline">
             <h3>Database belum terhubung</h3>
-            <p>{health.pesan}</p>
+            <p>Status: {health.pesan || "backend belum berjalan"}</p>
+            <p>Riwayat ini dibaca dari MySQL, jadi baru tampil setelah database tersambung. Tab <b>Uji Waktu</b>,
+                <b> Validasi BAB IV</b>, dan <b>Grafik BAB IV</b> tetap bisa dibuka tanpa database.</p>
             <ol>
-                <li>Pastikan MySQL (Laragon) sudah <b>Start</b>.</li>
-                <li>Jalankan <code>npm run dev</code> (frontend + backend sekaligus) di folder <code>program</code>.</li>
-                <li>Kredensial ada di berkas <code>program/.env</code> (root / root).</li>
+                <li>Pastikan MySQL (Laragon/XAMPP) sudah <b>Start</b>.</li>
+                <li>Jalankan <code>npm run dev</code> (frontend + backend sekaligus) di folder program.</li>
+                <li>Bila status menulis <code>ER_ACCESS_DENIED_ERROR</code>, isi <code>DB_PASSWORD</code> di berkas <code>.env</code> sesuai password MySQL.</li>
             </ol>
         </div>
     );
 }
 
-export default function DataDrawer({ open, onClose, refreshKey, health, dataset, reference, graph, start, goal, mode, say }) {
-    const [tab, setTab] = useState(0);
+export default function DataDrawer({ open, onClose, refreshKey, health, dataset, reference, graph, start, goal, mode, say, tabAwal = 0 }) {
+    const [tab, setTab] = useState(tabAwal);
     return (
         <Drawer anchor="right" open={open} onClose={onClose} PaperProps={{ className: "data-drawer" }}>
             <header className="drawer-head">
@@ -347,10 +350,12 @@ export default function DataDrawer({ open, onClose, refreshKey, health, dataset,
                 <Tab label="Riwayat Percobaan" />
                 <Tab label="Uji Waktu" />
                 <Tab label="Validasi BAB IV" />
+                <Tab label="Grafik BAB IV" />
             </Tabs>
             {tab === 0 && <Riwayat refreshKey={refreshKey} health={health} say={say} />}
             {tab === 1 && <UjiWaktu graph={graph} start={start} goal={goal} mode={mode} health={health} say={say} refreshKey={refreshKey} />}
             {tab === 2 && <Validasi dataset={dataset} reference={reference} health={health} say={say} refreshKey={refreshKey} />}
+            {tab === 3 && <GrafikBab4 dataset={dataset} reference={reference} />}
         </Drawer>
     );
 }
